@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(grep -rhoE \"new Catalog\\\\\\([^,]{0,80}|basic_catalog\\\\.json|catalogId[^,;]{0,60}\" index.mjs)",
+      "Bash(node -e \"console.log\\('zod', require\\('zod/package.json'\\).version\\)\")",
+      "WebFetch(domain:a2ui.org)",
+      "Bash(node -e \"console.log\\(require\\('zod/package.json'\\).version\\)\")",
+      "Bash(node -e \"const p=require\\('@copilotkit/a2ui-renderer/package.json'\\); console.log\\('deps.zod', p.dependencies?.zod, '| peer', p.peerDependencies?.zod\\)\")",
+      "Bash(node -e \"console.log\\('nested', require\\('@copilotkit/a2ui-renderer/node_modules/zod/package.json'\\).version\\)\")",
+      "Bash(node -e \"const p=require\\('@a2ui/web_core/package.json'\\); console.log\\('web_core zod dep', p.dependencies?.zod, '| peer', p.peerDependencies?.zod\\)\")",
+      "Bash(node -e \"console.log\\(require\\('./node_modules/@copilotkit/a2ui-renderer/node_modules/zod/package.json'\\).version\\)\")",
+      "Bash(echo \"renderer's pinned zod: $\\(node -e \"console.log\\(require\\('./node_modules/@copilotkit/a2ui-renderer/node_modules/zod/package.json'\\).version\\)\"\\)\")",
+      "Bash(npm install *)",
+      "Bash(node -e \"console.log\\('zod3 resolves to', require\\('zod3/package.json'\\).version\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/api/copilotkit/info)",
+      "Bash(curl -s http://localhost:3000/api/copilotkit/info)",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\\\\n\" -X POST http://localhost:3000/api/copilotkit/agent/default/run -H \"Content-Type: application/json\" -d '{\"threadId\":\"t1\",\"runId\":\"r1\",\"messages\":[{\"id\":\"m1\",\"role\":\"user\",\"content\":\"summary\"}],\"tools\":[],\"context\":[],\"state\":{},\"forwardedProps\":{}}')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" -X POST http://localhost:3000/api/copilotkit/agent/default/connect -H \"Content-Type: application/json\" -d '{\"threadId\":\"t1\",\"runId\":\"r1\",\"messages\":[],\"tools\":[],\"context\":[],\"state\":{},\"forwardedProps\":{}}')",
+      "Bash(curl -s -w \"\\\\nHTTP %{http_code}\\\\n\" -X POST http://localhost:3000/api/copilotkit -H \"Content-Type: application/json\" -d '{\"method\":\"info\"}')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/api/copilotkit)"
+    ]
+  }
+}

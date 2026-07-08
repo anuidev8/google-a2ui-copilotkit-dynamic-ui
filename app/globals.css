@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Apple-widget backdrop — the neutral marketing-site gray (#f5f5f7) with a
+   faint top highlight, and true black in dark mode. Flat and quiet on
+   purpose: the frosted-glass widgets provide the depth, not the page. */
+.app-gradient {
+  background: radial-gradient(
+      120% 60% at 50% -10%,
+      rgba(255, 255, 255, 0.9) 0%,
+      #f5f5f7 55%,
+      #f5f5f7 100%
+    );
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-gradient {
+    background: radial-gradient(
+        120% 60% at 50% -10%,
+        rgba(28, 28, 30, 0.9) 0%,
+        #000000 55%,
+        #000000 100%
+      );
+  }
+}
+
+/* SF Pro stack — Apple's own system font, used on the widget/hero text. */
+.font-apple {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", system-ui, sans-serif;
+}
